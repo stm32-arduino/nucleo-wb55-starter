@@ -1,0 +1,19 @@
+{
+  "github.copilot.enable": {
+    "*": false
+  },
+  "chat.tools.terminal.outputLocation": "terminal",
+  "chat.tools.terminal.autoApprove": {
+    "nucleo-exemples": true,
+    "nucleo-compiler": true,
+    "nucleo-televerser": true,
+    "/^git\\s+(status|log|diff)\\b(?!.*(--o(?!neline\\b)|[{}*?\\[]))/": true,
+    "nucleo-sauver": false,
+    "nucleo-copier": false,
+    "/^git\\s+(add|commit|push|pull|checkout|restore|reset|clean|stash|rebase|merge|tag|rm|mv)\\b/": false,
+    "rm": false,
+    "mv": false,
+    "cp": false,
+    "gh": false
+  }
+}

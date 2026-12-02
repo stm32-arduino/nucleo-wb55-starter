@@ -1,0 +1,49 @@
+name: compiler
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions:
+  contents: read
+
+jobs:
+  image:
+    # Neutralisé dans les dépôts d'élèves créés depuis ce modèle.
+    if: github.repository == 'stm32-arduino/nucleo-wb55-starter'
+    runs-on: ubuntu-latest
+    outputs:
+      etiquette: ${{ steps.lire.outputs.etiquette }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - id: lire
+        run: |
+          etiquette=$(python3 -c 'import json; print(json.load(open(".devcontainer/devcontainer.json"))["image"].rsplit(":", 1)[1])')
+          [[ "$etiquette" =~ ^[0-9]{4}\.[0-9]{2}\.[0-9]+$ ]] || { echo "✗ étiquette inattendue : $etiquette"; exit 1; }
+          echo "etiquette=$etiquette" >> "$GITHUB_OUTPUT"
+
+  compiler:
+    needs: image
+    if: ${{ always() && github.repository == 'stm32-arduino/nucleo-wb55-starter' }}
+    runs-on: ubuntu-latest
+    container:
+      image: ${{ needs.image.result == 'success' && format('ghcr.io/stm32-arduino/nucleo-wb55-devcontainer:{0}', needs.image.outputs.etiquette) || 'alpine:3.20' }}
+    steps:
+      - name: Exiger que « image » ait réussi
+        if: needs.image.result != 'success'
+        run: |
+          echo "::error::le job « image » n'a pas réussi : rien n'est compilé"
+          exit 1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Tester la garde du tuteur IA
+        run: python3 -m unittest discover -s tests -p 'test_*.py'
+      - name: Compiler le programme
+        run: nucleo-compiler
+      - name: Vérifier le binaire
+        run: test -s .nucleo/firmware.bin

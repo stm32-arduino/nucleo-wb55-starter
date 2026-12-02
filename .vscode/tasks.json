@@ -1,0 +1,87 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Nucleo : compiler",
+      "type": "shell",
+      "command": "nucleo-compiler",
+      "group": { "kind": "build", "isDefault": true },
+      "problemMatcher": "$gcc",
+      "presentation": { "reveal": "always", "panel": "shared", "clear": true },
+      "options": {
+        "statusbar": {
+          "label": "$(tools) Compiler",
+          "detail": "Compiler votre programme (src/)"
+        }
+      }
+    },
+    {
+      "label": "Nucleo : compiler et téléverser",
+      "type": "shell",
+      "command": "nucleo-compiler && nucleo-televerser",
+      "group": "build",
+      "problemMatcher": "$gcc",
+      "presentation": { "reveal": "always", "panel": "shared", "clear": true },
+      "options": {
+        "statusbar": {
+          "label": "$(play) Compiler et téléverser",
+          "detail": "Compiler votre programme (src/) puis préparer l'envoi vers la carte"
+        }
+      }
+    },
+    {
+      "label": "Nucleo : téléverser",
+      "type": "shell",
+      "command": "nucleo-televerser",
+      "problemMatcher": [],
+      "presentation": { "reveal": "always", "panel": "shared", "clear": true },
+      "options": {
+        "statusbar": {
+          "label": "$(cloud-upload) Téléverser",
+          "detail": "Préparer l'envoi du dernier programme compilé vers la carte"
+        }
+      }
+    },
+    {
+      "label": "Nucleo : sauvegarder",
+      "type": "shell",
+      "command": "nucleo-sauver",
+      "problemMatcher": [],
+      "presentation": { "reveal": "always", "panel": "shared", "clear": true },
+      "options": {
+        "statusbar": {
+          "label": "$(save) Sauver",
+          "detail": "Sauvegarder votre travail sur GitHub"
+        }
+      }
+    },
+    {
+      "label": "Nucleo : compiler un exemple",
+      "type": "shell",
+      "command": "nucleo-compiler ${input:exemple}",
+      "problemMatcher": "$gcc",
+      "presentation": { "reveal": "always", "panel": "shared", "clear": true },
+      "options": {
+        "statusbar": { "hide": true }
+      }
+    },
+    {
+      "label": "Nucleo : copier un exemple",
+      "type": "shell",
+      "command": "nucleo-copier ${input:exemple}",
+      "problemMatcher": [],
+      "presentation": { "reveal": "always", "panel": "shared", "clear": true },
+      "options": {
+        "statusbar": { "hide": true }
+      }
+    }
+  ],
+  "inputs": [
+    {
+      "id": "exemple",
+      "type": "promptString",
+      "description": "Exemple (GROUPE/Exemple), la liste est donnée par nucleo-exemples",
+      "default": "Base/Blink"
+    }
+  ]
+}
